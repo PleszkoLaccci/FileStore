@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 
 namespace FileStore
 {
@@ -10,6 +12,10 @@ namespace FileStore
             // Add services to the container.
 
             builder.Services.AddControllers();
+
+            var connectionString = builder.Configuration.GetConnectionString("FileStore");
+            builder.Services.AddDbContext<Models.FileStoreContext>(options =>
+                options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
@@ -19,6 +25,7 @@ namespace FileStore
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();
