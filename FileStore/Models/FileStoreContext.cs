@@ -16,8 +16,8 @@ public partial class FileStoreContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder
-            .UseCollation("utf8mb4_general_ci")
-            .HasCharSet("utf8mb4");
+            .UseCollation("utf8mb4_general_ci");
+        
 
         modelBuilder.Entity<File>(entity =>
         {
